@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% set is_authenticated = True %}
+{% set current_path = '/orders' %}
+
+{% block title %}DropFlow | Orders{% endblock %}
+
+{% if orders is not defined %}
+  {% set orders = [
+    {'id': 'ORD-001', 'date': '2026-02-05', 'customer': 'John Doe', 'email': 'john@example.com', 'items': 2, 'total': 129.98, 'status': 'Shipped', 'tracking': 'UPS123456'},
+    {'id': 'ORD-002', 'date': '2026-02-05', 'customer': 'Sarah Miller', 'email': 'sarah@example.com', 'items': 1, 'total': 199.99, 'status': 'Processing', 'tracking': ''},
+    {'id': 'ORD-003', 'date': '2026-02-04', 'customer': 'Mike Roberts', 'email': 'mike@example.com', 'items': 3, 'total': 89.97, 'status': 'Delivered', 'tracking': 'FEDEX789'},
+    {'id': 'ORD-004', 'date': '2026-02-04', 'customer': 'Lisa Kim', 'email': 'lisa@example.com', 'items': 1, 'total': 24.99, 'status': 'Pending', 'tracking': ''},
+    {'id': 'ORD-005', 'date': '2026-02-03', 'customer': 'Tom Harris', 'email': 'tom@example.com', 'items': 2, 'total': 149.98, 'status': 'Cancelled', 'tracking': ''}
+  ] %}
+{% endif %}
+
+{% set stats = {
+  'total': orders|length,
+  'pending': orders|selectattr('status', 'equalto', 'Pending')|list|length,
+  'processing': orders|selectattr('status', 'equalto', 'Processing')|list|length,
+  'shipped': orders|selectattr('status', 'equalto', 'Shipped')|list|length
+} %}
+
+{% block content %}
+<div class="min-h-screen bg-background">
+  <main class="pt-20 pb-8 px-4">
+    <div class="container mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold">Orders</h1>
+          <p class="text-muted-foreground">Track and manage customer orders</p>
+        </div>
+        <button class="btn btn-outline gap-2">
+          <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+          Sync Orders
+        </button>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-4 mb-8">
+        <div class="card">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-lg bg-primary/10">
+                <i data-lucide="shopping-cart" class="h-5 w-5 text-primary"></i>
+              </div>
+              <div>
+                <p class="text-sm text-muted-foreground">Total Orders</p>
+                <p class="text-2xl font-bold">{{ stats.total }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-lg bg-yellow-500/10">
+                <i data-lucide="package" class="h-5 w-5 text-yellow-500"></i>
+              </div>
+              <div>
+                <p class="text-sm text-muted-foreground">Pending</p>
+                <p class="text-2xl font-bold">{{ stats.pending }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-lg bg-blue-500/10">
+                <i data-lucide="refresh-cw" class="h-5 w-5 text-blue-500"></i>
+              </div>
+              <div>
+                <p class="text-sm text-muted-foreground">Processing</p>
+                <p class="text-2xl font-bold">{{ stats.processing }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-lg bg-purple-500/10">
+                <i data-lucide="truck" class="h-5 w-5 text-purple-500"></i>
+              </div>
+              <div>
+                <p class="text-sm text-muted-foreground">Shipped</p>
+                <p class="text-2xl font-bold">{{ stats.shipped }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-6">
+        <div class="p-6 pt-6">
+          <div class="relative">
+            <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+            <input placeholder="Search orders by ID, customer, or email..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" />
+          </div>
+        </div>
+      </div>
+
+      {% if orders|length == 0 %}
+        <div class="card">
+          <div class="p-6 py-12">
+            <div class="flex flex-col items-center justify-center text-muted-foreground">
+              <i data-lucide="shopping-cart" class="h-12 w-12 mb-4 opacity-50"></i>
+              <p class="text-lg font-medium mb-2">No orders yet</p>
+              <p>Orders will appear here once customers start buying</p>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="card">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <h3 class="font-semibold">{{ orders|length }} Orders</h3>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr class="border-b">
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Order ID</th>
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Customer</th>
+                    <th class="text-center py-3 px-4 font-medium text-muted-foreground">Items</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Total</th>
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for order in orders %}
+                    <tr class="border-b last:border-0 hover:bg-muted/50">
+                      <td class="py-3 px-4 font-mono text-sm font-medium">{{ order.id }}</td>
+                      <td class="py-3 px-4 text-muted-foreground">{{ order.date }}</td>
+                      <td class="py-3 px-4">
+                        <div>
+                          <p class="font-medium">{{ order.customer }}</p>
+                          <p class="text-sm text-muted-foreground">{{ order.email }}</p>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-center">{{ order.items }}</td>
+                      <td class="py-3 px-4 text-right font-medium">${{ '%.2f'|format(order.total) }}</td>
+                      <td class="py-3 px-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                          {% if order.status == 'Delivered' %}bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400
+                          {% elif order.status == 'Shipped' %}bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400
+                          {% elif order.status == 'Processing' %}bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400
+                          {% elif order.status == 'Pending' %}bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400
+                          {% else %}bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400{% endif %}
+                        ">
+                          {{ order.status }}
+                        </span>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="flex items-center justify-end gap-1">
+                          <button class="btn btn-ghost btn-icon h-8 w-8">
+                            <i data-lucide="eye" class="h-4 w-4"></i>
+                          </button>
+                          {% if order.tracking %}
+                            <button class="btn btn-ghost btn-icon h-8 w-8">
+                              <i data-lucide="truck" class="h-4 w-4"></i>
+                            </button>
+                          {% endif %}
+                        </div>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+{% set is_authenticated = True %}
+{% set current_path = '/scraper' %}
+
+{% block title %}DropFlow | Scraper{% endblock %}
+
+{% set credit_bundles = [
+  {'credits': 250, 'price': 25, 'per': 0.10, 'popular': False},
+  {'credits': 1000, 'price': 90, 'per': 0.09, 'popular': False},
+  {'credits': 2500, 'price': 200, 'per': 0.08, 'popular': True},
+  {'credits': 5000, 'price': 350, 'per': 0.07, 'popular': False},
+  {'credits': 10000, 'price': 500, 'per': 0.05, 'popular': False}
+] %}
+
+{% block content %}
+<div class="min-h-screen bg-background">
+  <main class="pt-24 pb-12 px-4">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+          <i data-lucide="zap" class="h-4 w-4"></i>
+          Scale with Speed
+        </div>
+        <h1 class="text-4xl lg:text-5xl font-bold mb-4">Product Scraper</h1>
+        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+          Scale your dropshipping business to
+          <span class="text-primary font-semibold">thousands of products</span>
+          in minutes, not months
+        </p>
+      </div>
+
+      <div class="space-y-8 mb-12 max-w-5xl mx-auto">
+        <!-- eBay Scraper Card -->
+        <div class="card hover:shadow-2xl transition-all duration-300 border-2 border-blue-500/30 bg-gradient-to-br from-blue-500/5 to-transparent">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                <i data-lucide="package" class="h-5 w-5 text-blue-600"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold">eBay Competitor</h3>
+                <p class="text-sm text-muted-foreground">Scrape competitor's catalog</p>
+              </div>
+            </div>
+
+            <div class="mb-4 flex items-start gap-2 text-xs bg-blue-50 dark:bg-blue-900/20 text-blue-900 dark:text-blue-200 p-3 rounded-lg border border-blue-200 dark:border-blue-800">
+              <i data-lucide="alert-circle" class="h-4 w-4 mt-0.5 flex-shrink-0"></i>
+              <div>
+                <div class="font-semibold mb-1">Before you start:</div>
+                <p>Identify an eBay dropshipper first, then paste their store URL below. You'll be asked which supplier platform they use.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <label class="text-sm font-medium">eBay Store URL</label>
+                <input placeholder="https://www.ebay.com/str/storename" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+              </div>
+              <button class="btn btn-hero btn-lg w-full">
+                <i data-lucide="zap" class="h-5 w-5 mr-2"></i>
+                Start Scraping
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Amazon Scraper Card -->
+        <div class="card hover:shadow-2xl transition-all duration-300 border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-transparent">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center">
+                <i data-lucide="package" class="h-5 w-5 text-orange-600"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold">Amazon</h3>
+                <p class="text-sm text-muted-foreground">Scrape Amazon seller products</p>
+              </div>
+            </div>
+
+            <div class="mb-4 flex items-start gap-2 text-xs bg-orange-50 dark:bg-orange-900/20 text-orange-900 dark:text-orange-200 p-3 rounded-lg border border-orange-200 dark:border-orange-800">
+              <i data-lucide="alert-circle" class="h-4 w-4 mt-0.5 flex-shrink-0"></i>
+              <div>
+                <div class="font-semibold mb-1">URL Requirements:</div>
+                <p>Use an Amazon store URL or SRS (Seller Rating System) link to scrape all products from a specific seller.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <label class="text-sm font-medium">Store or SRS URL</label>
+                <input placeholder="https://www.amazon.com/s?seller=..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+              </div>
+              <button class="btn btn-hero w-full">
+                <i data-lucide="zap" class="h-4 w-4 mr-2"></i>
+                Start Scraping
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AliExpress Scraper Card -->
+        <div class="card hover:shadow-2xl transition-all duration-300 border-2 border-red-500/30 bg-gradient-to-br from-red-500/5 to-transparent">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+                <i data-lucide="package" class="h-5 w-5 text-red-600"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold">AliExpress</h3>
+                <p class="text-sm text-muted-foreground">Scrape AliExpress store products</p>
+              </div>
+            </div>
+
+            <div class="mb-4 flex items-start gap-2 text-xs bg-red-50 dark:bg-red-900/20 text-red-900 dark:text-red-200 p-3 rounded-lg border border-red-200 dark:border-red-800">
+              <i data-lucide="alert-circle" class="h-4 w-4 mt-0.5 flex-shrink-0"></i>
+              <div>
+                <div class="font-semibold mb-1">Search Criteria Required:</div>
+                <p>Enter a store URL and set your filters (minimum orders, ratings, keywords) to find the best products.</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <label class="text-sm font-medium">Store URL</label>
+                <input placeholder="https://www.aliexpress.com/store/..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+              </div>
+              <button class="btn btn-hero w-full">
+                <i data-lucide="zap" class="h-4 w-4 mr-2"></i>
+                Start Scraping
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What It Does & Why It's Useful -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="card">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                <i data-lucide="box" class="h-6 w-6 text-primary"></i>
+              </div>
+              <h3 class="font-bold text-xl">What It Does</h3>
+            </div>
+            <div class="space-y-3 text-muted-foreground">
+              <p>Simply paste any eBay competitor store, or Amazon/AliExpress store URL, and our intelligent bot will automatically scrape products from that store ready to list.</p>
+              <p>You'll receive a comprehensive list of product links that can be directly uploaded to the Import section for to be reviewed and listed directly to your store.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="p-6 pt-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                <i data-lucide="trending-up" class="h-6 w-6 text-primary"></i>
+              </div>
+              <h3 class="font-bold text-xl">Why It's Useful</h3>
+            </div>
+            <div class="space-y-3 text-muted-foreground">
+              <p><span class="font-semibold text-foreground">Save countless hours</span> - No more manually copying product links one by one</p>
+              <p><span class="font-semibold text-foreground">Scale rapidly</span> - Build a catalog of thousands of products in minutes instead of weeks</p>
+              <p><span class="font-semibold text-foreground">Stay competitive</span> - Quickly replicate successful stores and get to market faster</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="card mb-8 border-2 overflow-hidden">
+        <div class="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-6 border-b">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-lg">
+              <i data-lucide="check-circle-2" class="h-6 w-6 text-white"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold">How It Works</h3>
+              <p class="text-base text-muted-foreground">Three simple steps to scale your product catalog</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 pt-8 pb-8">
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="relative group">
+              <div class="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-primary/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+              <div class="relative p-6 bg-gradient-to-br from-blue-500/20 to-blue-600/30 dark:from-blue-500/30 dark:to-blue-600/40 rounded-xl border-2 border-blue-500/30 hover:border-blue-500/60 transition-all duration-300">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center mb-4 shadow-lg shadow-blue-500/30">
+                  <span class="text-3xl font-bold text-white">1</span>
+                </div>
+                <h4 class="font-bold text-xl mb-3">Enter Store URL</h4>
+                <p class="text-foreground/80 leading-relaxed">Paste the eBay or Amazon store URL you want to scrape</p>
+              </div>
+            </div>
+            <div class="relative group">
+              <div class="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-purple-600/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+              <div class="relative p-6 bg-gradient-to-br from-purple-500/20 to-purple-600/30 dark:from-purple-500/30 dark:to-purple-600/40 rounded-xl border-2 border-purple-500/30 hover:border-purple-500/60 transition-all duration-300">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-4 shadow-lg shadow-purple-500/30">
+                  <span class="text-3xl font-bold text-white">2</span>
+                </div>
+                <h4 class="font-bold text-xl mb-3">Bot Scrapes Products</h4>
+                <p class="text-foreground/80 leading-relaxed">Our bot automatically extracts all product links from the store</p>
+              </div>
+            </div>
+            <div class="relative group">
+              <div class="absolute -inset-1 bg-gradient-to-r from-purple-500/20 to-green-500/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+              <div class="relative p-6 bg-gradient-to-br from-green-500/20 to-green-600/30 dark:from-green-500/30 dark:to-green-600/40 rounded-xl border-2 border-green-500/30 hover:border-green-500/60 transition-all duration-300">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-4 shadow-lg shadow-green-500/30">
+                  <span class="text-3xl font-bold text-white">3</span>
+                </div>
+                <h4 class="font-bold text-xl mb-3">Import & Filter</h4>
+                <p class="text-foreground/80 leading-relaxed">Upload the list to Import section and apply your filter requirements</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buy Credits -->
+      <div class="card border-2 overflow-hidden" data-credit-selector>
+        <div class="bg-gradient-to-r from-green-500/10 via-primary/10 to-blue-500/10 p-6 border-b-2">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30">
+              <i data-lucide="shopping-cart" class="h-6 w-6 text-white"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-semibold">Buy More Credits</h3>
+              <p class="text-base text-muted-foreground">1 credit = 1 product scraped</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 pt-8 pb-8 space-y-6">
+          <div class="text-center pb-6 border-b">
+            <div class="text-6xl font-bold bg-gradient-to-r from-green-500 via-primary to-blue-600 bg-clip-text text-transparent mb-2" data-credit-price>$90</div>
+            <p class="text-muted-foreground">
+              <span data-credit-amount>1,000 Credits</span> • <span data-credit-per>$0.09/credit</span>
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            {% for bundle in credit_bundles %}
+              <button class="w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all duration-200 border-border hover:border-primary/50 bg-card {% if bundle.credits == 1000 %}border-primary bg-primary/5 shadow-lg shadow-primary/20{% endif %}"
+                data-credit-bundle data-credits="{{ bundle.credits }}" data-price="{{ bundle.price }}" data-per="{{ bundle.per }}">
+                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all {% if bundle.credits == 1000 %}border-primary{% else %}border-muted-foreground{% endif %}">
+                  {% if bundle.credits == 1000 %}
+                    <div class="w-3 h-3 rounded-full bg-primary"></div>
+                  {% endif %}
+                </div>
+                <div class="flex-1 text-left">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-lg">{{ '{:,}'.format(bundle.credits) }} Credits</span>
+                    {% if bundle.popular %}
+                      <span class="px-3 py-1 bg-primary text-primary-foreground text-xs font-bold rounded-full">Most Popular</span>
+                    {% elif bundle.per < 0.10 %}
+                      <span class="text-xs font-semibold text-green-600 dark:text-green-400">Save {{ ((0.10 - bundle.per) / 0.10 * 100)|int }}%</span>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="text-right">
+                  <div class="font-bold text-xl">${{ bundle.price }}</div>
+                  <div class="text-xs text-muted-foreground">${{ '%.2f'|format(bundle.per) }}/credit</div>
+                </div>
+              </button>
+            {% endfor %}
+          </div>
+
+          <div class="text-center">
+            <button class="text-primary hover:underline font-medium text-sm">I have a coupon!</button>
+          </div>
+
+          <button class="btn btn-hero btn-xl w-full text-lg shadow-xl hover:shadow-2xl transition-all duration-300 bg-gradient-to-r from-green-500 via-primary to-blue-600 hover:from-green-600 hover:via-primary/90 hover:to-blue-700">
+            Buy Now - <span data-credit-price>$90</span>
+          </button>
+
+          <div class="text-center text-xs text-muted-foreground space-x-2">
+            <a href="/terms" class="text-primary hover:underline font-medium">Terms & Conditions</a>
+            <span>and</span>
+            <a href="/privacy" class="text-primary hover:underline font-medium">Privacy Policy</a>
+          </div>
+
+          <div class="bg-gradient-to-r from-blue-500/5 via-primary/5 to-green-500/5 border-2 border-primary/20 p-5 rounded-xl">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-1">
+                <i data-lucide="info" class="h-5 w-5 text-primary"></i>
+              </div>
+              <div class="text-sm">
+                <p class="font-semibold mb-2 text-foreground">What happens next?</p>
+                <p class="text-muted-foreground mb-2">Once scraping is complete, you'll receive a downloadable file with all product links.</p>
+                <p class="text-muted-foreground">
+                  Take this file to the
+                  <a href="/import" class="text-primary hover:underline font-semibold">Import section</a>
+                  to filter and add products to your catalog based on your requirements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %}

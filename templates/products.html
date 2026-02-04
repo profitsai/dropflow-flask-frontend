@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% set is_authenticated = True %}
+{% set current_path = '/products' %}
+
+{% block title %}DropFlow | Products{% endblock %}
+
+{% if products is not defined or products|length == 0 %}
+  {% set products = [
+    {'id': 1, 'name': 'Wireless Earbuds Pro', 'sku': 'EB-001', 'source': 'Amazon', 'price': 79.99, 'cost': 42.50, 'stock': 24, 'status': 'Active', 'image_url': ''},
+    {'id': 2, 'name': 'Smart Watch Series X', 'sku': 'SW-204', 'source': 'AliExpress', 'price': 199.99, 'cost': 125.00, 'stock': 11, 'status': 'Active', 'image_url': ''},
+    {'id': 3, 'name': 'Bluetooth Speaker', 'sku': 'BT-882', 'source': 'Amazon', 'price': 49.99, 'cost': 27.00, 'stock': 62, 'status': 'Inactive', 'image_url': ''}
+  ] %}
+{% endif %}
+
+{% block content %}
+<div class="min-h-screen bg-background">
+  <main class="pt-20 pb-8 px-4">
+    <div class="container mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl font-bold">Products</h1>
+          <p class="text-muted-foreground">Manage your product listings</p>
+        </div>
+        <button class="btn btn-hero gap-2">
+          <i data-lucide="plus" class="h-4 w-4"></i>
+          Add Product
+        </button>
+      </div>
+
+      <div class="card mb-6">
+        <div class="p-6 pt-6">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+              <input placeholder="Search products..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" />
+            </div>
+            <select class="h-10 px-3 rounded-md border border-input bg-background text-sm">
+              <option value="all">All Sources</option>
+              <option value="Amazon">Amazon</option>
+              <option value="AliExpress">AliExpress</option>
+            </select>
+            <select class="h-10 px-3 rounded-md border border-input bg-background text-sm">
+              <option value="all">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <button class="btn btn-outline">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      {% if products|length == 0 %}
+        <div class="card">
+          <div class="p-6 py-12">
+            <div class="flex flex-col items-center justify-center text-muted-foreground">
+              <i data-lucide="package" class="h-12 w-12 mb-4 opacity-50"></i>
+              <p class="text-lg font-medium mb-2">No products yet</p>
+              <p class="mb-4">Import your first product to get started</p>
+              <button class="btn btn-hero gap-2">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+                Import Product
+              </button>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="card">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <h3 class="font-semibold flex items-center gap-2">
+              <i data-lucide="package" class="h-5 w-5"></i>
+              {{ products|length }} Products
+            </h3>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead>
+                  <tr class="border-b">
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Product</th>
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">SKU</th>
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Source</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Price</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Cost</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Profit</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Stock</th>
+                    <th class="text-left py-3 px-4 font-medium text-muted-foreground">Status</th>
+                    <th class="text-right py-3 px-4 font-medium text-muted-foreground">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for product in products %}
+                    <tr class="border-b last:border-0 hover:bg-muted/50">
+                      <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                          {% if product.image_url %}
+                            <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-10 h-10 rounded-lg object-cover" />
+                          {% endif %}
+                          <div class="w-10 h-10 rounded-lg bg-muted flex items-center justify-center">
+                            <i data-lucide="package" class="h-5 w-5 text-muted-foreground"></i>
+                          </div>
+                          <div class="max-w-xs">
+                            <span class="font-medium line-clamp-2">{{ product.name }}</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-sm">{{ product.sku }}</td>
+                      <td class="py-3 px-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium {% if product.source == 'Amazon' %}bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400{% else %}bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400{% endif %}">
+                          {{ product.source }}
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 text-right">${{ '%.2f'|format(product.price) }}</td>
+                      <td class="py-3 px-4 text-right text-muted-foreground">${{ '%.2f'|format(product.cost) }}</td>
+                      <td class="py-3 px-4 text-right text-green-600 font-medium">${{ '%.2f'|format(product.price - product.cost) }}</td>
+                      <td class="py-3 px-4 text-right">{{ product.stock }}</td>
+                      <td class="py-3 px-4">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium {% if product.status == 'Active' %}bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400{% else %}bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400{% endif %}">
+                          {{ product.status }}
+                        </span>
+                      </td>
+                      <td class="py-3 px-4">
+                        <div class="flex items-center justify-end gap-1">
+                          <button class="btn btn-ghost btn-icon h-8 w-8">
+                            <i data-lucide="external-link" class="h-4 w-4"></i>
+                          </button>
+                          <button class="btn btn-ghost btn-icon h-8 w-8">
+                            <i data-lucide="edit" class="h-4 w-4"></i>
+                          </button>
+                          <button class="btn btn-ghost btn-icon h-8 w-8 text-destructive">
+                            <i data-lucide="trash-2" class="h-4 w-4"></i>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,1 +1,0 @@
-This file will contain the new scraper card design for reference before implementing

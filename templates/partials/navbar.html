@@ -1,0 +1,85 @@
+{% set nav_items = [
+  {'path': '/dashboard', 'label': 'Dashboard', 'icon': 'layout-dashboard'},
+  {'path': '/products', 'label': 'Products', 'icon': 'package'},
+  {'path': '/orders', 'label': 'Orders', 'icon': 'shopping-cart'},
+  {'path': '/import', 'label': 'Import', 'icon': 'upload'},
+  {'path': '/scraper', 'label': 'Scraper', 'icon': 'search'},
+  {'path': '/settings', 'label': 'Settings', 'icon': 'settings'}
+] %}
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg gradient-hero flex items-center justify-center">
+          <i data-lucide="package" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="text-xl font-bold">DropFlow</span>
+      </a>
+
+      {% if is_authenticated|default(False) %}
+        <div class="hidden md:flex items-center gap-1">
+          {% for item in nav_items %}
+            {% set is_active = current_path|default('') == item.path %}
+            <a href="{{ item.path }}" class="btn btn-sm {{ 'btn-secondary' if is_active else 'btn-ghost' }} gap-2">
+              <i data-lucide="{{ item.icon }}" class="w-4 h-4"></i>
+              {{ item.label }}
+            </a>
+          {% endfor %}
+          <div class="w-px h-6 bg-border mx-2"></div>
+          <button class="btn btn-sm btn-ghost gap-2" data-theme-toggle title="Toggle theme">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+          <a href="/" class="btn btn-sm btn-ghost gap-2 text-destructive hover:text-destructive">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            Logout
+          </a>
+        </div>
+      {% else %}
+        <div class="hidden md:flex items-center gap-4">
+          <button class="btn btn-sm btn-ghost gap-2" data-theme-toggle title="Toggle theme">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+          <a href="/auth" class="btn btn-ghost">Sign In</a>
+          <a href="/auth" class="btn btn-hero">Get Started</a>
+        </div>
+      {% endif %}
+
+      <button class="md:hidden p-2" data-mobile-toggle="mobile-menu">
+        <i data-lucide="menu" class="w-6 h-6" data-mobile-icon></i>
+        <i data-lucide="x" class="w-6 h-6 hidden" data-mobile-icon></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden py-4 border-t border-border hidden">
+      {% if is_authenticated|default(False) %}
+        <div class="flex flex-col gap-2">
+          {% for item in nav_items %}
+            {% set is_active = current_path|default('') == item.path %}
+            <a href="{{ item.path }}" class="btn {{ 'btn-secondary' if is_active else 'btn-ghost' }} w-full justify-start gap-2">
+              <i data-lucide="{{ item.icon }}" class="w-4 h-4"></i>
+              {{ item.label }}
+            </a>
+          {% endfor %}
+          <button class="btn btn-ghost w-full justify-start gap-2" data-theme-toggle>
+            <i data-lucide="sun" class="w-4 h-4"></i>
+            Toggle Theme
+          </button>
+          <a href="/" class="btn btn-ghost w-full justify-start gap-2 text-destructive">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            Logout
+          </a>
+        </div>
+      {% else %}
+        <div class="flex flex-col gap-2">
+          <button class="btn btn-ghost w-full justify-start gap-2" data-theme-toggle>
+            <i data-lucide="sun" class="w-4 h-4"></i>
+            Toggle Theme
+          </button>
+          <a href="/auth" class="btn btn-ghost w-full">Sign In</a>
+          <a href="/auth" class="btn btn-hero w-full">Get Started</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</nav>

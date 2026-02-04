@@ -1,0 +1,395 @@
+{% extends 'base.html' %}
+{% set is_authenticated = False %}
+{% set current_path = '/' %}
+
+{% block title %}DropFlow | Automate Dropshipping{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-background">
+  <!-- Hero Section -->
+  <section class="pt-32 pb-20 px-4 relative overflow-hidden">
+    <div class="absolute inset-0 gradient-hero opacity-5"></div>
+    <div class="container mx-auto relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="animate-slide-up space-y-6">
+          <div class="inline-block px-4 py-2 rounded-full bg-[hsl(var(--primary)/0.1)] text-[hsl(var(--primary))] text-sm font-medium">
+            🚀 Automate Your Dropshipping Business
+          </div>
+          <h1 class="text-5xl lg:text-6xl font-bold leading-tight">
+            Scale Your
+            <span class="bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--secondary))] bg-clip-text text-transparent">
+              Dropshipping
+            </span>
+            Business on Autopilot
+          </h1>
+          <p class="text-xl text-muted-foreground">
+            Import products from Amazon and AliExpress to eBay automatically. Monitor prices, manage inventory, and fulfill orders with ease.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/auth" class="btn btn-hero btn-xl group">
+              Start Free Trial
+              <i data-lucide="arrow-right" class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="/dashboard" class="btn btn-outline btn-xl">
+              View Demo
+            </a>
+          </div>
+          <div class="flex items-center gap-8 text-sm text-muted-foreground">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield" class="h-4 w-4 text-[hsl(var(--success))]"></i>
+              <span>No credit card required</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="clock" class="h-4 w-4 text-[hsl(var(--success))]"></i>
+              <span>Setup in 5 minutes</span>
+            </div>
+          </div>
+        </div>
+        <div class="relative animate-fade-in">
+          <div class="absolute inset-0 gradient-hero blur-3xl opacity-20 rounded-3xl"></div>
+          <div class="relative rounded-2xl shadow-2xl border border-border bg-muted/50 h-80 flex items-center justify-center">
+            <i data-lucide="package" class="w-24 h-24 text-muted-foreground/30"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 px-4 bg-muted/30">
+    <div class="container mx-auto">
+      <div class="text-center mb-16 animate-slide-up">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">Everything You Need to Succeed</h2>
+        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+          Powerful automation tools designed for serious dropshippers
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="card p-6 hover:shadow-glow transition-all duration-300 gradient-card border-border/50">
+          <div class="mb-4 inline-flex p-3 rounded-lg bg-[hsl(var(--primary)/0.1)]">
+            <i data-lucide="package" class="h-6 w-6 text-[hsl(var(--primary))]"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Smart Product Import</h3>
+          <p class="text-muted-foreground">
+            Import products from Amazon and AliExpress with one click. Automatic price conversion and optimization.
+          </p>
+        </div>
+
+        <div class="card p-6 hover:shadow-glow transition-all duration-300 gradient-card border-border/50">
+          <div class="mb-4 inline-flex p-3 rounded-lg bg-[hsl(var(--secondary)/0.1)]">
+            <i data-lucide="trending-up" class="h-6 w-6 text-[hsl(var(--secondary))]"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Price Monitoring</h3>
+          <p class="text-muted-foreground">
+            Automatically track supplier prices and update your listings to maintain profit margins.
+          </p>
+        </div>
+
+        <div class="card p-6 hover:shadow-glow transition-all duration-300 gradient-card border-border/50">
+          <div class="mb-4 inline-flex p-3 rounded-lg bg-[hsl(var(--accent)/0.1)]">
+            <i data-lucide="zap" class="h-6 w-6 text-[hsl(var(--primary))]"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Instant Order Fulfillment</h3>
+          <p class="text-muted-foreground">
+            Orders are automatically forwarded to suppliers. Track everything from one dashboard.
+          </p>
+        </div>
+
+        <div class="card p-6 hover:shadow-glow transition-all duration-300 gradient-card border-border/50">
+          <div class="mb-4 inline-flex p-3 rounded-lg bg-[hsl(var(--success)/0.1)]">
+            <i data-lucide="shield" class="h-6 w-6 text-[hsl(var(--success))]"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Inventory Sync</h3>
+          <p class="text-muted-foreground">
+            Real-time inventory tracking prevents overselling. Automatic stock level updates.
+          </p>
+        </div>
+
+        <div class="card p-6 hover:shadow-glow transition-all duration-300 gradient-card border-border/50">
+          <div class="mb-4 inline-flex p-3 rounded-lg bg-[hsl(var(--primary)/0.1)]">
+            <i data-lucide="bar-chart-3" class="h-6 w-6 text-[hsl(var(--primary))]"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Analytics Dashboard</h3>
+          <p class="text-muted-foreground">
+            Track sales, profits, and performance metrics. Make data-driven decisions.
+          </p>
+        </div>
+
+        <div class="card p-6 hover:shadow-glow transition-all duration-300 gradient-card border-border/50">
+          <div class="mb-4 inline-flex p-3 rounded-lg bg-[hsl(var(--secondary)/0.1)]">
+            <i data-lucide="clock" class="h-6 w-6 text-[hsl(var(--secondary))]"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">24/7 Automation</h3>
+          <p class="text-muted-foreground">
+            Your business runs on autopilot. Focus on growth while we handle the rest.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 px-4">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">How DropFlow Works</h2>
+        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Start selling in 3 simple steps</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="text-center space-y-4">
+          <div class="w-16 h-16 rounded-full bg-[hsl(var(--primary)/0.1)] mx-auto flex items-center justify-center">
+            <i data-lucide="workflow" class="h-8 w-8 text-[hsl(var(--primary))]"></i>
+          </div>
+          <h3 class="text-2xl font-bold">1. Connect Accounts</h3>
+          <p class="text-muted-foreground">
+            Link your eBay store and configure your supplier sources in minutes
+          </p>
+        </div>
+
+        <div class="text-center space-y-4">
+          <div class="w-16 h-16 rounded-full bg-[hsl(var(--secondary)/0.1)] mx-auto flex items-center justify-center">
+            <i data-lucide="package" class="h-8 w-8 text-[hsl(var(--secondary))]"></i>
+          </div>
+          <h3 class="text-2xl font-bold">2. Import Products</h3>
+          <p class="text-muted-foreground">
+            Paste Amazon URLs and let DropFlow automatically optimize listings for eBay
+          </p>
+        </div>
+
+        <div class="text-center space-y-4">
+          <div class="w-16 h-16 rounded-full bg-[hsl(var(--success)/0.1)] mx-auto flex items-center justify-center">
+            <i data-lucide="trending-up" class="h-8 w-8 text-[hsl(var(--success))]"></i>
+          </div>
+          <h3 class="text-2xl font-bold">3. Automate & Profit</h3>
+          <p class="text-muted-foreground">
+            Sit back while DropFlow handles prices, inventory, and order fulfillment
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="py-20 px-4 bg-muted/30">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">Simple, Transparent Pricing</h2>
+        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Choose the plan that fits your business size</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="card p-8 hover:shadow-glow transition-all duration-300">
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold mb-2">Starter</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-bold">$29</span>
+              <span class="text-muted-foreground">/month</span>
+            </div>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Up to 100 products</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Price monitoring</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Auto order processing</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Email support</span>
+            </li>
+          </ul>
+          <a href="/auth" class="btn btn-outline w-full">Get Started</a>
+        </div>
+
+        <div class="card p-8 gradient-hero text-white border-0 shadow-2xl relative">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[hsl(var(--success))] text-white px-4 py-1 rounded-full text-sm font-medium">
+            Most Popular
+          </div>
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold mb-2">Professional</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-bold">$79</span>
+              <span class="opacity-90">/month</span>
+            </div>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5"></i>
+              <span>Up to 1,000 products</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5"></i>
+              <span>Advanced analytics</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5"></i>
+              <span>Bulk import tools</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5"></i>
+              <span>Priority support</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5"></i>
+              <span>Custom profit margins</span>
+            </li>
+          </ul>
+          <a href="/auth" class="btn btn-secondary w-full">Get Started</a>
+        </div>
+
+        <div class="card p-8 hover:shadow-glow transition-all duration-300">
+          <div class="mb-6">
+            <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-bold">$199</span>
+              <span class="text-muted-foreground">/month</span>
+            </div>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Unlimited products</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Multi-store management</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>API access</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Dedicated account manager</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="check" class="h-5 w-5 text-[hsl(var(--success))]"></i>
+              <span>Custom integrations</span>
+            </li>
+          </ul>
+          <a href="/auth" class="btn btn-outline w-full">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 px-4">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">Loved by Dropshippers Worldwide</h2>
+        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">See what our customers have to say</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {% for testimonial in [
+          {'name': 'Sarah Johnson', 'title': 'eBay Power Seller', 'quote': 'DropFlow has completely transformed my dropshipping business. I went from managing 50 products manually to 500+ on autopilot.', 'color': 'primary'},
+          {'name': 'Michael Chen', 'title': 'E-commerce Entrepreneur', 'quote': 'The price monitoring feature alone has saved me thousands. DropFlow automatically adjusts my prices to stay competitive.', 'color': 'secondary'},
+          {'name': 'Emma Rodriguez', 'title': 'Online Retailer', 'quote': 'Best investment I\'ve made. Setup was incredibly easy and I was importing products within 10 minutes. Highly recommended!', 'color': 'success'}
+        ] %}
+          <div class="card p-6">
+            <div class="flex gap-1 mb-4">
+              {% for _ in range(5) %}
+                <i data-lucide="star" class="h-5 w-5 fill-[hsl(var(--warning))] text-[hsl(var(--warning))]"></i>
+              {% endfor %}
+            </div>
+            <p class="text-muted-foreground mb-4">"{{ testimonial.quote }}"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[hsl(var(--{{ testimonial.color }})/0.2)] flex items-center justify-center">
+                <i data-lucide="users" class="h-5 w-5 text-[hsl(var(--{{ testimonial.color }}))]"></i>
+              </div>
+              <div>
+                <div class="font-semibold">{{ testimonial.name }}</div>
+                <div class="text-sm text-muted-foreground">{{ testimonial.title }}</div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-4 bg-muted/30">
+    <div class="container mx-auto">
+      <div class="card gradient-hero p-12 text-center text-white border-0 shadow-2xl">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">Ready to Scale Your Dropshipping Business?</h2>
+        <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+          Join thousands of successful dropshippers using DropFlow to automate their business
+        </p>
+        <a href="/auth" class="btn btn-secondary btn-xl group">
+          Start Free Trial
+          <i data-lucide="arrow-right" class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <p class="mt-4 text-sm opacity-75">No credit card required • Cancel anytime • 14-day money-back guarantee</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 border-t border-border bg-muted/10">
+    <div class="container mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-lg gradient-hero flex items-center justify-center">
+              <i data-lucide="package" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-xl font-bold">DropFlow</span>
+          </div>
+          <p class="text-sm text-muted-foreground">
+            Automate your dropshipping business and scale to new heights
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Product</h4>
+          <ul class="space-y-2 text-sm text-muted-foreground">
+            <li><a href="/dashboard" class="hover:text-foreground transition-colors">Features</a></li>
+            <li><a href="/auth" class="hover:text-foreground transition-colors">Pricing</a></li>
+            <li><a href="/dashboard" class="hover:text-foreground transition-colors">Demo</a></li>
+            <li><a href="/auth" class="hover:text-foreground transition-colors">Get Started</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Company</h4>
+          <ul class="space-y-2 text-sm text-muted-foreground">
+            <li><a href="#" class="hover:text-foreground transition-colors">About</a></li>
+            <li><a href="#" class="hover:text-foreground transition-colors">Blog</a></li>
+            <li><a href="#" class="hover:text-foreground transition-colors">Careers</a></li>
+            <li><a href="#" class="hover:text-foreground transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4">Resources</h4>
+          <ul class="space-y-2 text-sm text-muted-foreground">
+            <li><a href="#" class="hover:text-foreground transition-colors">Documentation</a></li>
+            <li><a href="#" class="hover:text-foreground transition-colors">Help Center</a></li>
+            <li><a href="#" class="hover:text-foreground transition-colors">Community</a></li>
+            <li><a href="#" class="hover:text-foreground transition-colors">Status</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-muted-foreground">&copy; 2026 DropFlow. All rights reserved.</p>
+        <div class="flex gap-6 text-sm text-muted-foreground">
+          <a href="#" class="hover:text-foreground transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-foreground transition-colors">Terms of Service</a>
+          <a href="#" class="hover:text-foreground transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+{% endblock %}

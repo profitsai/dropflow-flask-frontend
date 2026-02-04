@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% set is_authenticated = True %}
+{% set current_path = '/import' %}
+
+{% block title %}DropFlow | Import{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-background">
+  <main class="pt-20 pb-8 px-4">
+    <div class="container mx-auto max-w-4xl">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold">Import Products</h1>
+        <p class="text-muted-foreground">Import products from Amazon or AliExpress to your store</p>
+      </div>
+
+      <div class="card mb-8">
+        <div class="flex flex-col space-y-1.5 p-6">
+          <h3 class="font-semibold flex items-center gap-2">
+            <i data-lucide="upload" class="h-5 w-5"></i>
+            Import from URL
+          </h3>
+          <p class="text-sm text-muted-foreground">Paste a product URL from Amazon or AliExpress to import it to your store</p>
+        </div>
+        <div class="p-6 pt-0">
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <label class="text-sm font-medium" for="product-url">Product URL</label>
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <i data-lucide="link" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
+                  <input id="product-url" placeholder="https://www.amazon.com/dp/B09... or https://aliexpress.com/item/..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" />
+                </div>
+                <button class="btn btn-hero">
+                  <i data-lucide="upload" class="h-4 w-4 mr-2"></i>
+                  Import
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t">
+              <h4 class="text-sm font-medium mb-2">Supported platforms:</h4>
+              <div class="flex gap-4">
+                <div class="flex items-center gap-2 px-3 py-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
+                  <div class="w-6 h-6 bg-orange-500 rounded flex items-center justify-center text-white text-xs font-bold">a</div>
+                  <span class="text-sm font-medium">Amazon</span>
+                </div>
+                <div class="flex items-center gap-2 px-3 py-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
+                  <div class="w-6 h-6 bg-red-500 rounded flex items-center justify-center text-white text-xs font-bold">A</div>
+                  <span class="text-sm font-medium">AliExpress</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-8">
+        <div class="flex flex-col space-y-1.5 p-6">
+          <h3 class="font-semibold">Bulk Import</h3>
+          <p class="text-sm text-muted-foreground">Import multiple products at once by uploading a CSV file</p>
+        </div>
+        <div class="p-6 pt-0">
+          <div class="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer">
+            <i data-lucide="upload" class="h-10 w-10 mx-auto mb-4 text-muted-foreground"></i>
+            <p class="text-muted-foreground mb-2">Drag and drop your CSV file here, or click to browse</p>
+            <button class="btn btn-outline btn-sm">Choose File</button>
+          </div>
+        </div>
+      </div>
+
+      {% if recent_imports is defined and recent_imports|length > 0 %}
+        <div class="card">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <h3 class="font-semibold">Recent Imports</h3>
+            <p class="text-sm text-muted-foreground">Your latest product imports</p>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="space-y-4">
+              {% for item in recent_imports %}
+                <div class="flex items-center gap-4 p-3 rounded-lg bg-muted/50">
+                  <div class="w-10 h-10 rounded-lg bg-background flex items-center justify-center">
+                    <i data-lucide="package" class="h-5 w-5 text-muted-foreground"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="font-medium truncate">{{ item.name }}</p>
+                    <p class="text-sm text-muted-foreground">{{ item.source }} • {{ item.date }}</p>
+                  </div>
+                  <div>
+                    {% if item.status == 'success' %}
+                      <i data-lucide="check-circle" class="h-5 w-5 text-green-500"></i>
+                    {% else %}
+                      <i data-lucide="alert-circle" class="h-5 w-5 text-red-500"></i>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </main>
+</div>
+{% endblock %}
