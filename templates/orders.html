@@ -94,8 +94,15 @@
       <div class="card mb-6">
         <div class="p-6 pt-6">
           <div class="relative">
+            <label for="orders-search" class="sr-only">Search orders</label>
             <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-            <input placeholder="Search orders by ID, customer, or email..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" />
+            <input
+              id="orders-search"
+              type="search"
+              placeholder="Search orders by ID, customer, or email..."
+              aria-label="Search orders"
+              class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10"
+            />
           </div>
         </div>
       </div>

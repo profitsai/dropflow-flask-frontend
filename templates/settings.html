@@ -44,30 +44,42 @@
               <h3 class="font-semibold">Profile Information</h3>
               <p class="text-sm text-muted-foreground">Update your personal information</p>
             </div>
-            <div class="p-6 pt-0 space-y-4">
+            <form class="p-6 pt-0 space-y-4" action="#">
               <div class="grid gap-4 md:grid-cols-2">
                 <div class="space-y-2">
-                  <label class="text-sm font-medium">First Name</label>
-                  <input class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="John" />
+                  <label class="text-sm font-medium" for="profile-firstname">First Name</label>
+                  <input id="profile-firstname" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="John" required />
                 </div>
                 <div class="space-y-2">
-                  <label class="text-sm font-medium">Last Name</label>
-                  <input class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="Doe" />
+                  <label class="text-sm font-medium" for="profile-lastname">Last Name</label>
+                  <input id="profile-lastname" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="Doe" required />
                 </div>
               </div>
               <div class="space-y-2">
-                <label class="text-sm font-medium">Email</label>
-                <input type="email" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="john@example.com" />
+                <label class="text-sm font-medium" for="profile-email">Email</label>
+                <input
+                  id="profile-email"
+                  type="email"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  value="john@example.com"
+                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+                  title="Please enter a valid email address"
+                  required
+                />
+                <div class="error-message hidden" data-error-for="profile-email">
+                  <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                  <span class="error-text"></span>
+                </div>
               </div>
               <div class="space-y-2">
-                <label class="text-sm font-medium">Phone</label>
-                <input type="tel" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="+1 (555) 123-4567" />
+                <label class="text-sm font-medium" for="profile-phone">Phone</label>
+                <input id="profile-phone" type="tel" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" value="+1 (555) 123-4567" />
               </div>
-              <button class="btn btn-hero">
+              <button type="submit" class="btn btn-hero">
                 <i data-lucide="save" class="h-4 w-4 mr-2"></i>
                 Save Changes
               </button>
-            </div>
+            </form>
           </div>
         </div>
 
@@ -213,21 +225,47 @@
               <h3 class="font-semibold">Change Password</h3>
               <p class="text-sm text-muted-foreground">Update your account password</p>
             </div>
-            <div class="p-6 pt-0 space-y-4">
+            <form class="p-6 pt-0 space-y-4" action="#">
               <div class="space-y-2">
-                <label class="text-sm font-medium">Current Password</label>
-                <input type="password" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+                <label class="text-sm font-medium" for="current-password">Current Password</label>
+                <input
+                  id="current-password"
+                  type="password"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  autocomplete="current-password"
+                  required
+                />
               </div>
               <div class="space-y-2">
-                <label class="text-sm font-medium">New Password</label>
-                <input type="password" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+                <label class="text-sm font-medium" for="new-password">New Password</label>
+                <input
+                  id="new-password"
+                  type="password"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  minlength="8"
+                  pattern="(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&]).{8,}"
+                  title="Must be at least 8 characters with uppercase, lowercase, number, and special character"
+                  autocomplete="new-password"
+                  required
+                />
+                <div class="error-message hidden" data-error-for="new-password">
+                  <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                  <span class="error-text"></span>
+                </div>
               </div>
               <div class="space-y-2">
-                <label class="text-sm font-medium">Confirm New Password</label>
-                <input type="password" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+                <label class="text-sm font-medium" for="confirm-password">Confirm New Password</label>
+                <input
+                  id="confirm-password"
+                  type="password"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  minlength="8"
+                  autocomplete="new-password"
+                  required
+                />
               </div>
-              <button class="btn btn-hero">Update Password</button>
-            </div>
+              <button type="submit" class="btn btn-hero">Update Password</button>
+            </form>
           </div>
 
           <div class="card mt-6">

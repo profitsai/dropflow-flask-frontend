@@ -37,7 +37,20 @@
               <label class="text-sm font-medium" for="email">Email</label>
               <div class="relative">
                 <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-                <input id="email" type="email" placeholder="you@example.com" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" required />
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10"
+                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+                  title="Please enter a valid email address"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="error-message hidden" data-error-for="email">
+                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                <span class="error-text"></span>
               </div>
             </div>
 
@@ -45,7 +58,21 @@
               <label class="text-sm font-medium" for="password">Password</label>
               <div class="relative">
                 <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-                <input id="password" type="password" placeholder="••••••••" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" required />
+                <input
+                  id="password"
+                  type="password"
+                  placeholder="••••••••"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10"
+                  minlength="8"
+                  pattern="(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&]).{8,}"
+                  title="Must be at least 8 characters with uppercase, lowercase, number, and special character"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <div class="error-message hidden" data-error-for="password">
+                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                <span class="error-text"></span>
               </div>
             </div>
 
@@ -69,7 +96,11 @@
               <label class="text-sm font-medium" for="name">Full Name</label>
               <div class="relative">
                 <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-                <input id="name" type="text" placeholder="John Doe" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" required />
+                <input id="name" type="text" placeholder="John Doe" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" minlength="2" required />
+              </div>
+              <div class="error-message hidden" data-error-for="name">
+                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                <span class="error-text"></span>
               </div>
             </div>
 
@@ -77,7 +108,20 @@
               <label class="text-sm font-medium" for="register-email">Email</label>
               <div class="relative">
                 <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-                <input id="register-email" type="email" placeholder="you@example.com" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" required />
+                <input
+                  id="register-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10"
+                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+                  title="Please enter a valid email address"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+              <div class="error-message hidden" data-error-for="register-email">
+                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                <span class="error-text"></span>
               </div>
             </div>
 
@@ -85,7 +129,21 @@
               <label class="text-sm font-medium" for="register-password">Password</label>
               <div class="relative">
                 <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-                <input id="register-password" type="password" placeholder="••••••••" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" required />
+                <input
+                  id="register-password"
+                  type="password"
+                  placeholder="••••••••"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10"
+                  minlength="8"
+                  pattern="(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&]).{8,}"
+                  title="Must be at least 8 characters with uppercase, lowercase, number, and special character"
+                  autocomplete="new-password"
+                  required
+                />
+              </div>
+              <div class="error-message hidden" data-error-for="register-password">
+                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                <span class="error-text"></span>
               </div>
             </div>
 

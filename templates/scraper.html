@@ -51,16 +51,28 @@
               </div>
             </div>
 
-            <div class="space-y-4">
+            <form class="space-y-4" action="#">
               <div class="space-y-2">
-                <label class="text-sm font-medium">eBay Store URL</label>
-                <input placeholder="https://www.ebay.com/str/storename" class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+                <label class="text-sm font-medium" for="ebay-store-url">eBay Store URL</label>
+                <input
+                  id="ebay-store-url"
+                  type="url"
+                  placeholder="https://www.ebay.com/str/storename"
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  pattern="https?://.+"
+                  title="Must be a valid URL starting with http:// or https://"
+                  required
+                />
+                <div class="error-message hidden" data-error-for="ebay-store-url">
+                  <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                  <span class="error-text"></span>
+                </div>
               </div>
-              <button class="btn btn-hero btn-lg w-full">
+              <button type="submit" class="btn btn-hero btn-lg w-full">
                 <i data-lucide="zap" class="h-5 w-5 mr-2"></i>
                 Start Scraping
               </button>
-            </div>
+            </form>
           </div>
         </div>
 
@@ -85,16 +97,28 @@
               </div>
             </div>
 
-            <div class="space-y-4">
+            <form class="space-y-4" action="#">
               <div class="space-y-2">
-                <label class="text-sm font-medium">Store or SRS URL</label>
-                <input placeholder="https://www.amazon.com/s?seller=..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+                <label class="text-sm font-medium" for="amazon-store-url">Store or SRS URL</label>
+                <input
+                  id="amazon-store-url"
+                  type="url"
+                  placeholder="https://www.amazon.com/s?seller=..."
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  pattern="https?://.+"
+                  title="Must be a valid URL starting with http:// or https://"
+                  required
+                />
+                <div class="error-message hidden" data-error-for="amazon-store-url">
+                  <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                  <span class="error-text"></span>
+                </div>
               </div>
-              <button class="btn btn-hero w-full">
+              <button type="submit" class="btn btn-hero w-full">
                 <i data-lucide="zap" class="h-4 w-4 mr-2"></i>
                 Start Scraping
               </button>
-            </div>
+            </form>
           </div>
         </div>
 
@@ -119,16 +143,28 @@
               </div>
             </div>
 
-            <div class="space-y-4">
+            <form class="space-y-4" action="#">
               <div class="space-y-2">
-                <label class="text-sm font-medium">Store URL</label>
-                <input placeholder="https://www.aliexpress.com/store/..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors" />
+                <label class="text-sm font-medium" for="aliexpress-store-url">Store URL</label>
+                <input
+                  id="aliexpress-store-url"
+                  type="url"
+                  placeholder="https://www.aliexpress.com/store/..."
+                  class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors"
+                  pattern="https?://.+"
+                  title="Must be a valid URL starting with http:// or https://"
+                  required
+                />
+                <div class="error-message hidden" data-error-for="aliexpress-store-url">
+                  <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                  <span class="error-text"></span>
+                </div>
               </div>
-              <button class="btn btn-hero w-full">
+              <button type="submit" class="btn btn-hero w-full">
                 <i data-lucide="zap" class="h-4 w-4 mr-2"></i>
                 Start Scraping
               </button>
-            </div>
+            </form>
           </div>
         </div>
       </div>

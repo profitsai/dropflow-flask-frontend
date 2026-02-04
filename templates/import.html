@@ -22,18 +22,30 @@
           <p class="text-sm text-muted-foreground">Paste a product URL from Amazon or AliExpress to import it to your store</p>
         </div>
         <div class="p-6 pt-0">
-          <div class="space-y-4">
+          <form class="space-y-4" action="#">
             <div class="space-y-2">
               <label class="text-sm font-medium" for="product-url">Product URL</label>
               <div class="flex gap-2">
                 <div class="relative flex-1">
                   <i data-lucide="link" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"></i>
-                  <input id="product-url" placeholder="https://www.amazon.com/dp/B09... or https://aliexpress.com/item/..." class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10" />
+                  <input
+                    id="product-url"
+                    type="url"
+                    placeholder="https://www.amazon.com/dp/B09... or https://aliexpress.com/item/..."
+                    class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors pl-10"
+                    pattern="https?://.+"
+                    title="Must be a valid URL starting with http:// or https://"
+                    required
+                  />
                 </div>
-                <button class="btn btn-hero">
+                <button type="submit" class="btn btn-hero">
                   <i data-lucide="upload" class="h-4 w-4 mr-2"></i>
                   Import
                 </button>
+              </div>
+              <div class="error-message hidden" data-error-for="product-url">
+                <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                <span class="error-text"></span>
               </div>
             </div>
 
@@ -50,7 +62,7 @@
                 </div>
               </div>
             </div>
-          </div>
+          </form>
         </div>
       </div>
 
@@ -60,10 +72,23 @@
           <p class="text-sm text-muted-foreground">Import multiple products at once by uploading a CSV file</p>
         </div>
         <div class="p-6 pt-0">
-          <div class="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer">
+          <div
+            class="border-2 border-dashed border-border rounded-lg p-8 text-center hover:border-primary/50 transition-colors cursor-pointer"
+            onclick="document.getElementById('csv-upload').click()"
+          >
+            <input
+              id="csv-upload"
+              type="file"
+              accept=".csv"
+              class="hidden"
+              data-file-upload
+              data-placeholder="Click to upload CSV or drag and drop"
+            />
             <i data-lucide="upload" class="h-10 w-10 mx-auto mb-4 text-muted-foreground"></i>
-            <p class="text-muted-foreground mb-2">Drag and drop your CSV file here, or click to browse</p>
-            <button class="btn btn-outline btn-sm">Choose File</button>
+            <p class="text-muted-foreground mb-2">
+              <span data-file-name="csv-upload">Click to upload CSV or drag and drop</span>
+            </p>
+            <button type="button" class="btn btn-outline btn-sm">Choose File</button>
           </div>
         </div>
       </div>

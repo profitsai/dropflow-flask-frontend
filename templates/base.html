@@ -3,7 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
+    />
     <title>{% block title %}DropFlow{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dropflow.example.com/" />
+    <meta property="og:title" content="DropFlow - Automate Your Dropshipping Business" />
+    <meta
+      property="og:description"
+      content="Effortlessly manage products, orders, and suppliers with our all-in-one dropshipping platform."
+    />
+    <meta property="og:image" content="{{ url_for('static', filename='og-image.png') }}" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://dropflow.example.com/" />
+    <meta property="twitter:title" content="DropFlow - Automate Your Dropshipping Business" />
+    <meta
+      property="twitter:description"
+      content="Effortlessly manage products, orders, and suppliers with our all-in-one dropshipping platform."
+    />
+    <meta property="twitter:image" content="{{ url_for('static', filename='og-image.png') }}" />
+
     <script>
       tailwind = {
         config: {
@@ -42,18 +67,27 @@
         }
       };
     </script>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://cdn.tailwindcss.com/3.4.4"
+      integrity="sha384-SvR072e4DdfSWD4pcUixI6JMXzExxE8tcrxw4JRDYqTeQsRmIxpfGywpnNNGRoaA"
+      crossorigin="anonymous"
+    ></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+    <script
+      src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"
+      integrity="sha384-cmdVzp/LNswnLRGK6j6+cMUsn7jTxO+fX9W5jw6A+4iaSvhkiSdj8/B9nJyBgtKQ"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
   </head>
-  <body class="bg-background text-foreground min-h-screen">
+  <body class="bg-background text-foreground min-h-screen no-transitions">
     {% if show_navbar|default(True) %}
       {% include 'partials/navbar.html' %}
     {% endif %}
 
     {% block content %}{% endblock %}
 
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
     {% block scripts %}{% endblock %}
   </body>
 </html>

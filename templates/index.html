@@ -290,11 +290,13 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        {% set allowed_colors = ['primary', 'secondary', 'accent', 'success'] %}
         {% for testimonial in [
           {'name': 'Sarah Johnson', 'title': 'eBay Power Seller', 'quote': 'DropFlow has completely transformed my dropshipping business. I went from managing 50 products manually to 500+ on autopilot.', 'color': 'primary'},
           {'name': 'Michael Chen', 'title': 'E-commerce Entrepreneur', 'quote': 'The price monitoring feature alone has saved me thousands. DropFlow automatically adjusts my prices to stay competitive.', 'color': 'secondary'},
           {'name': 'Emma Rodriguez', 'title': 'Online Retailer', 'quote': 'Best investment I\'ve made. Setup was incredibly easy and I was importing products within 10 minutes. Highly recommended!', 'color': 'success'}
         ] %}
+          {% set safe_color = testimonial.color if testimonial.color in allowed_colors else 'primary' %}
           <div class="card p-6">
             <div class="flex gap-1 mb-4">
               {% for _ in range(5) %}
@@ -303,8 +305,8 @@
             </div>
             <p class="text-muted-foreground mb-4">"{{ testimonial.quote }}"</p>
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-[hsl(var(--{{ testimonial.color }})/0.2)] flex items-center justify-center">
-                <i data-lucide="users" class="h-5 w-5 text-[hsl(var(--{{ testimonial.color }}))]"></i>
+              <div class="w-10 h-10 rounded-full bg-[hsl(var(--{{ safe_color }})/0.2)] flex items-center justify-center">
+                <i data-lucide="users" class="h-5 w-5 text-[hsl(var(--{{ safe_color }}))]"></i>
               </div>
               <div>
                 <div class="font-semibold">{{ testimonial.name }}</div>
@@ -363,20 +365,20 @@
         <div>
           <h4 class="font-semibold mb-4">Company</h4>
           <ul class="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#" class="hover:text-foreground transition-colors">About</a></li>
-            <li><a href="#" class="hover:text-foreground transition-colors">Blog</a></li>
-            <li><a href="#" class="hover:text-foreground transition-colors">Careers</a></li>
-            <li><a href="#" class="hover:text-foreground transition-colors">Contact</a></li>
+            <li><a href="/" class="hover:text-foreground transition-colors">About</a></li>
+            <li><a href="/" class="hover:text-foreground transition-colors">Blog</a></li>
+            <li><a href="/" class="hover:text-foreground transition-colors">Careers</a></li>
+            <li><a href="/auth" class="hover:text-foreground transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="font-semibold mb-4">Resources</h4>
           <ul class="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#" class="hover:text-foreground transition-colors">Documentation</a></li>
-            <li><a href="#" class="hover:text-foreground transition-colors">Help Center</a></li>
-            <li><a href="#" class="hover:text-foreground transition-colors">Community</a></li>
-            <li><a href="#" class="hover:text-foreground transition-colors">Status</a></li>
+            <li><a href="/dashboard" class="hover:text-foreground transition-colors">Documentation</a></li>
+            <li><a href="/dashboard" class="hover:text-foreground transition-colors">Help Center</a></li>
+            <li><a href="/dashboard" class="hover:text-foreground transition-colors">Community</a></li>
+            <li><a href="/dashboard" class="hover:text-foreground transition-colors">Status</a></li>
           </ul>
         </div>
       </div>
@@ -384,9 +386,9 @@
       <div class="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
         <p class="text-sm text-muted-foreground">&copy; 2026 DropFlow. All rights reserved.</p>
         <div class="flex gap-6 text-sm text-muted-foreground">
-          <a href="#" class="hover:text-foreground transition-colors">Privacy Policy</a>
-          <a href="#" class="hover:text-foreground transition-colors">Terms of Service</a>
-          <a href="#" class="hover:text-foreground transition-colors">Cookie Policy</a>
+          <a href="/" class="hover:text-foreground transition-colors">Privacy Policy</a>
+          <a href="/" class="hover:text-foreground transition-colors">Terms of Service</a>
+          <a href="/" class="hover:text-foreground transition-colors">Cookie Policy</a>
         </div>
       </div>
     </div>
